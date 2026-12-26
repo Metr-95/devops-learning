@@ -10,6 +10,8 @@ services:
       - /etc/letsencrypt:/etc/letsencrypt:ro
     networks:
       - frontend
+    depends_on:
+      - api                         # nginx стартует после api, иначе падает с "host not found in upstream"
     restart: always
 
   api:
@@ -21,8 +23,6 @@ services:
       PGDATABASE: ${POSTGRES_DB}
       PGUSER: ${APP_DB_USER}
       PGPASSWORD: ${APP_DB_PASSWORD}
-    volumes:
-      - poker-data:/data            # старые JSON — нужны, пока API не переключён на Postgres
     networks:
       - frontend                    # nginx -> api, и выход в интернет (ipinfo.io)
       - backend                     # api -> db
@@ -53,7 +53,7 @@ services:
     restart: always
 
 volumes:
-  poker-data:
+  poker-data:                       # старые JSON больше не используются; volume оставлен для отката
   pgdata:
 
 networks:
