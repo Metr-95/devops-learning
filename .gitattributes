@@ -1,0 +1,6 @@
+# Скрипты и конфиги всегда с LF-переводами строк, даже если коммит с Windows:
+# bash падает на CRLF ("\r: command not found")
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.yml  text eol=lf
+*.conf text eol=lf

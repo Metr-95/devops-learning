@@ -1,0 +1,9 @@
+# Секреты
+.env
+*.htpasswd
+htpasswd
+
+# Зависимости и бэкапы
+node_modules/
+backups/
+*.sql.gz
